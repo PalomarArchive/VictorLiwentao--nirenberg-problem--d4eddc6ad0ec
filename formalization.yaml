@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: A spectral criterion for prescribed Gauss curvature on the two-sphere
+  description: A spectral criterion for prescribed Gauss curvature in the round conformal class on
+    the two-sphere.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: NOASSERTION
+classification:
+  arxiv:
+  - math.AP
+  msc2020:
+  - 53C21
+sources:
+- title: A spectral criterion for prescribed Gauss curvature on the two-sphere
+  authors:
+  - Wentao Li
+  - ChatGPT (OpenAI)
+  type: preprint
+  relationship: formalizes
+  location: https://github.com/VictorLiwentao/proofatlas-research-notes/blob/80a4dcf191c5ddde409642495ace6a82e4e6af53/problems/259/nirenberg.pdf
+status:
+  scope: Theorems 1.1, 1.2 and 5.1, Proposition 2.2 and Corollary 6.2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel replay
+    prompting_notes: The user requested parallel independent audits and formal proofs of the original
+      questions.
+  notes: The manuscripts credit Wentao Li and ChatGPT. The Lean work used parallel coding agents.
+fidelity:
+  divergences: The curvature proof uses a finite extension of the Hermite matrices before compression
+    and derives smoothness by spherical harmonics.
+review:
+  status: self-assessed
+  notes: The comparison fixes the theorem statements and numerical definitions listed in comparator.json.
+    All modules are audited for axioms and replayed through Solution. Challenge and Solution are
+    audited separately. They share the supporting definitions.
+alignment:
+  statements:
+  - source: Problem 259, Lemma 2.1
+    lean: ProofAtlas.Nirenberg.Harmonic.apriori
+    module: ProofAtlas.Nirenberg.Parseval
+    status: proved
+  - source: Problem 259, lower bound in Theorem 1.1
+    lean: ProofAtlas.Nirenberg.Spectral.Series.beta_le_liminf
+    module: ProofAtlas.Nirenberg.SpectralLower
+    status: proved
+  - source: Problem 259, geometric statement of Theorem 1.1
+    lean: ProofAtlas.Nirenberg.nirenberg
+    module: ProofAtlas.Nirenberg.Original
+    status: proved
+  - source: Problem 259, optimal reciprocal dilation and attainment
+    lean: ProofAtlas.Nirenberg.optimal_floor
+    module: ProofAtlas.Nirenberg.Original
+    status: proved
+  - source: Problem 259, spectral characterization and convergence
+    lean: ProofAtlas.Nirenberg.Spectral.Series.spectral_characterization
+    module: ProofAtlas.Nirenberg.Main
+    status: proved
+  - source: Problem 259, Theorem 1.2
+    lean: ProofAtlas.Nirenberg.Interpolation.interpolation_cost
+    module: ProofAtlas.Nirenberg.Exact
+    status: proved
+  - source: Problem 259, Theorem 5.1
+    lean: ProofAtlas.Nirenberg.finite_obstructions
+    module: ProofAtlas.Nirenberg.Obstructions
+    status: proved
+  - source: Problem 259, Corollary 6.2
+    lean: ProofAtlas.Nirenberg.Interpolation.sharp_topology
+    module: ProofAtlas.Nirenberg.SharpTopology
+    status: proved
+  - source: Problem 259, fixed algebraic triple coefficients
+    lean: ProofAtlas.Nirenberg.Harmonic.Exact.gaunt_eq
+    module: ProofAtlas.Nirenberg.RationalModes
+    status: proved
+  - source: Problem 259, finite principal minor tests
+    lean: ProofAtlas.Nirenberg.prescribable_iff_minors
+    module: ProofAtlas.Nirenberg.Arithmetic
+    status: proved
+  - source: Problem 259, affine height example
+    lean: ProofAtlas.Nirenberg.Height.affine_height_score
+    module: ProofAtlas.Nirenberg.KazdanWarner
+    status: proved
+  - source: Problem 259, rotational invariance of the finite spectrum
+    lean: ProofAtlas.Nirenberg.Harmonic.Spatial.eigenvalues_rotate
+    module: ProofAtlas.Nirenberg.SpatialInvariance
+    status: proved
+  - source: Problem 259, optimal maximum dilation
+    lean: ProofAtlas.Nirenberg.least_dilation
+    module: ProofAtlas.Nirenberg.Dilation
+    status: proved
+  - source: Problem 259, geometric invariance
+    lean: ProofAtlas.Nirenberg.Harmonic.Spatial.beta_rotate
+    module: ProofAtlas.Nirenberg.Equivariance
+    status: proved
+  - source: Problem 259, section 7 negative target
+    lean: ProofAtlas.Nirenberg.HeightCheck.example_match
+    module: ProofAtlas.Nirenberg.HeightCheck
+    status: proved
+  - source: Problem 259, vanishing of the first score
+    lean: ProofAtlas.Nirenberg.Spectral.Series.score_one_zero
+    module: ProofAtlas.Nirenberg.FirstLevel
+    status: proved
+  - source: Problem 259, level-64 score
+    lean: ProofAtlas.Nirenberg.Spectral.Round.round_score
+    module: ProofAtlas.Nirenberg.RoundCheck
+    status: proved
+  - source: Problem 259, first matrix in section 7
+    lean: ProofAtlas.Nirenberg.Spectral.First.matrix_exact
+    module: ProofAtlas.Nirenberg.FirstMatrix
+    status: proved

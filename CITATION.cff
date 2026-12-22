@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript for the mathematical arguments and the specific repository commit for its Lean formalization."
+title: "A spectral criterion for prescribed Gauss curvature on the two-sphere"
+type: software
+authors:
+  - family-names: Li
+    given-names: Wentao
+  - name: "ChatGPT (OpenAI)"
+repository-code: "https://github.com/VictorLiwentao/nirenberg-sphere"
+preferred-citation:
+  type: unpublished
+  title: "A spectral criterion for prescribed Gauss curvature on the two-sphere"
+  authors:
+    - family-names: Li
+      given-names: Wentao
+    - name: "ChatGPT (OpenAI)"
+  year: 2026
+  notes: "Research draft, December 12, 2026."
+  url: "https://github.com/VictorLiwentao/nirenberg-sphere/blob/main/nirenberg.pdf"
