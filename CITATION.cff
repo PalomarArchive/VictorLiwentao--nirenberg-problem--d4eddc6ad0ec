@@ -6,7 +6,7 @@ authors:
   - family-names: Li
     given-names: Wentao
   - name: "ChatGPT (OpenAI)"
-repository-code: "https://github.com/VictorLiwentao/nirenberg-sphere"
+repository-code: "https://github.com/VictorLiwentao/nirenberg-problem"
 preferred-citation:
   type: unpublished
   title: "A spectral criterion for prescribed Gauss curvature on the two-sphere"
@@ -16,4 +16,4 @@ preferred-citation:
     - name: "ChatGPT (OpenAI)"
   year: 2026
   notes: "Research draft, December 12, 2026."
-  url: "https://github.com/VictorLiwentao/nirenberg-sphere/blob/main/nirenberg.pdf"
+  url: "https://github.com/VictorLiwentao/nirenberg-problem/blob/main/nirenberg.pdf"
