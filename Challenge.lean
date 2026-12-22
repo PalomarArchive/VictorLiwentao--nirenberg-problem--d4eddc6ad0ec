@@ -25,8 +25,8 @@ explicit shift.
 * `finite_obstructions`: given a bound for the `L²` norm of `K`, the inequality `b ≤ β` is
   equivalent to an explicit countable list of inequalities for the scores.
 * `interpolation_cost`: the harmonic coefficients of `K` through any degree `L` agree with those
-  of the curvature of a metric with `e^u ≤ 1/b`. The least `L²` norm of such a curvature tends to
-  the `L²` norm of `K` if `b ≤ β`, and grows linearly in `L` if `β < b`.
+  of the curvature of a metric with `e^u ≤ 1/b`. The infimum of the `L²` norms of such curvatures
+  tends to the `L²` norm of `K` if `b ≤ β`, and grows linearly in `L` if `β < b`.
 * `harmonics_orthonormal`, `harmonics_eigenfunction` and `testMatrix_symmetric` confirm that the
   definitions below have the properties used in this description.
 
@@ -253,9 +253,9 @@ theorem finite_obstructions {K : Sphere → ℝ} (hK : IsSmooth K) {β : ℝ}
   sorry
 
 /-- **The cost of interpolation.** Let `b > 0`. For every `L`, the coefficients of `K` through
-degree `L` are those of the curvature of some metric with `e^(-u) ≥ b`. As `L` grows, the least
-`L²` norm of such a curvature tends to the `L²` norm of `K` if `b ≤ β`, and lies between two
-positive multiples of `L` for all large `L` if `β < b`. -/
+degree `L` are those of the curvature of some metric with `e^(-u) ≥ b`. As `L` grows, the infimum
+of the `L²` norms of such curvatures tends to the `L²` norm of `K` if `b ≤ β`, and lies between
+two positive multiples of `L` for all large `L` if `β < b`. -/
 theorem interpolation_cost {K : Sphere → ℝ} (hK : IsSmooth K) {β : ℝ}
     (hβ : Tendsto (score K) atTop (𝓝 β)) {b : ℝ} (hb : 0 < b) :
     (∀ L, (matchingNorms K b L).Nonempty) ∧

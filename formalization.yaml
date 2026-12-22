@@ -7,9 +7,15 @@ project:
     The Nirenberg problem asks which smooth functions K on the unit sphere are the Gauss
     curvature of a metric e^(2u) g with g the round metric and u smooth. This formalization
     gives a necessary and sufficient condition for every smooth K in terms of its spherical
-    harmonic coefficients. The largest eigenvalues of explicit finite symmetric matrices,
-    after a shift, converge to a number beta, and a metric exists exactly when beta > 0. The
-    least possible maximum of the length factor e^u is then 1/beta. The criterion is a
+    harmonic coefficients. At each level, subtract an explicit shift from the largest
+    eigenvalue of an explicit finite symmetric matrix and take the positive part. The
+    resulting scores converge to a number beta, and a metric exists exactly when beta > 0.
+    The least possible maximum of the length factor e^u is then 1/beta. Given a bound for the
+    L^2 norm of K and a number b > 0, the inequality b <= beta is equivalent to an explicit
+    countable list of inequalities for the scores. For every b > 0 and every degree L, the
+    harmonic coefficients of K through degree L are matched by the curvature of a metric with
+    e^u <= 1/b. As L grows, the infimum of the L^2 norms of the matching curvatures converges
+    to the L^2 norm of K if b <= beta, and grows linearly in L if beta < b. The criterion is a
     limit. It gives no finite test that decides every smooth K.
   authors: [Wentao Li]
   responsible_maintainers: [Wentao Li]
