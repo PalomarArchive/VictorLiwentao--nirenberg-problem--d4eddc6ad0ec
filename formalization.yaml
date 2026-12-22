@@ -1,122 +1,182 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: v0.4
+version: "v0.4"
+
 project:
-  name: A spectral criterion for prescribed Gauss curvature on the two-sphere
-  description: A spectral criterion for prescribed Gauss curvature in the round conformal class on
-    the two-sphere.
-  authors:
-  - Wentao Li
-  responsible_maintainers:
-  - Wentao Li
-  license: NOASSERTION
+  name: "A spectral criterion for prescribed Gauss curvature on the two-sphere"
+  description: >-
+    The Nirenberg problem asks which smooth functions K on the unit sphere are the Gauss
+    curvature of a metric e^(2u) g with g the round metric and u smooth. This formalization
+    gives a necessary and sufficient condition for every smooth K in terms of its spherical
+    harmonic coefficients. The largest eigenvalues of explicit finite symmetric matrices,
+    after a shift, converge to a number beta, and a metric exists exactly when beta > 0. The
+    least possible maximum of the length factor e^u is then 1/beta. The criterion is a
+    limit. It gives no finite test that decides every smooth K.
+  authors: [Wentao Li]
+  responsible_maintainers: [Wentao Li]
+  license: Apache-2.0
+
 classification:
-  arxiv:
-  - math.AP
-  msc2020:
-  - 53C21
+  arxiv: [math.AP, math.DG]
+  msc2020: [53C21, 35J60, 90C23]
+
 sources:
-- title: A spectral criterion for prescribed Gauss curvature on the two-sphere
-  authors:
-  - Wentao Li
-  - ChatGPT (OpenAI)
-  type: preprint
-  relationship: formalizes
-  location: https://github.com/VictorLiwentao/proofatlas-research-notes/blob/80a4dcf191c5ddde409642495ace6a82e4e6af53/problems/259/nirenberg.pdf
+  - title: "A spectral criterion for prescribed Gauss curvature on the two-sphere"
+    authors: [Wentao Li, ChatGPT (OpenAI)]
+    type: paper
+    relationship: formalizes
+    location: https://github.com/VictorLiwentao/nirenberg-problem/blob/abc8d0ad09e10bf4383a626c493be94323c34627/nirenberg.pdf
+    author_endorsement: participated
+    note: >-
+      Unrefereed manuscript dated December 12, 2026. Theorems 1.1, 1.2 and 5.1 state the
+      results compared here.
+  - title: "Curvature Functions for Compact 2-Manifolds"
+    authors: [Jerry L. Kazdan, F. W. Warner]
+    type: paper
+    relationship: background
+    id: "doi:10.2307/1971012"
+    location: https://doi.org/10.2307/1971012
+    note: >-
+      Existence results and the obstruction now called the Kazdan–Warner identity.
+  - title: "Prescribing Gaussian curvature on S2"
+    authors: [Sun-Yung Alice Chang, Paul C. Yang]
+    type: paper
+    relationship: background
+    id: "doi:10.1007/BF02392560"
+    location: https://doi.org/10.1007/BF02392560
+    note: >-
+      Sufficient conditions by variational methods.
+  - title: "A necessary and sufficient condition for the Nirenberg problem"
+    authors: [Wenxiong Chen, Congming Li]
+    type: paper
+    relationship: background
+    id: "doi:10.1002/cpa.3160480606"
+    location: https://doi.org/10.1002/cpa.3160480606
+    note: >-
+      A necessary and sufficient condition under rotational symmetry and nondegeneracy
+      assumptions.
+  - title: "The Nirenberg problem of prescribed Gauss curvature on $S^2$"
+    authors: [Michael T. Anderson]
+    type: paper
+    relationship: background
+    id: "doi:10.4171/cmh/512"
+    location: https://doi.org/10.4171/cmh/512
+    note: >-
+      A recent account of the problem with further existence results.
+  - title: "“Bubbling” and Topological Degeneration in the Calculus of Variations"
+    authors: [Michael Struwe]
+    type: paper
+    relationship: background
+    id: "doi:10.1007/s00032-022-00370-1"
+    location: https://doi.org/10.1007/s00032-022-00370-1
+    note: >-
+      Section 4 discusses this problem and its obstructions.
+  - title: "Non-uniqueness and symmetries for the Nirenberg problem using computer assistance"
+    authors: [Daniel Platt]
+    type: paper
+    relationship: background
+    id: "arXiv:2603.29544"
+    location: https://arxiv.org/abs/2603.29544
+    note: >-
+      Computer-assisted proofs that verify individual solutions.
+  - title: "A new look at nonnegativity on closed sets and polynomial optimization"
+    authors: [Jean B. Lasserre]
+    type: paper
+    relationship: background
+    id: "arXiv:1009.0125"
+    location: https://arxiv.org/abs/1009.0125
+    note: >-
+      Moment bounds with squares of polynomials as densities, related to the test
+      matrices.
+
+related_formalizations:
+  - id: https://github.com/VictorLiwentao/proofatlas-research-notes/tree/4d6b603af1311d59b90d7179bacdc96087a5352c/lean/ProofAtlas/Nirenberg
+    relationship: builds-on
+    note: >-
+      The 131 proof modules of this snapshot are included without changes.
+
 status:
-  scope: Theorems 1.1, 1.2 and 5.1, Proposition 2.2 and Corollary 6.2.
+  scope: >-
+    The seven compared theorems cover every smooth real function K on the sphere, without
+    assumptions on sign, symmetry or critical points. They state the spectral criterion, the
+    least dilation and its attainment, the equivalence of a bound on beta with countably
+    many explicit inequalities, and the cost of matching finitely many harmonic
+    coefficients. Three further theorems confirm that the harmonics are orthonormal
+    eigenfunctions and that the matrices are symmetric. The identification of the sphere is
+    fixed, so no diffeomorphism is allowed. The criterion needs a limit over all levels. A
+    positive value of beta is not certified by a finite calculation, and the matrices are
+    too large for practical use. The library also proves a closure theorem in Sobolev norms
+    and the algebraic evaluation of the harmonic integrals. Those are outside the
+    comparison.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms:
-  - propext
-  - Classical.choice
-  - Quot.sound
+  axioms: [propext, Classical.choice, Quot.sound]
+
 automation:
   methods:
-  - method: agent
-    framework: OpenAI Codex
-    tool_setup: Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel replay
-    prompting_notes: The user requested parallel independent audits and formal proofs of the original
-      questions.
-  notes: The manuscripts credit Wentao Li and ChatGPT. The Lean work used parallel coding agents.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.35.0, Mathlib, Lake Comparator and the Lean kernel replay tool leanchecker.
+      prompting_notes: >-
+        Wentao Li requested formal proofs of the original question and parallel audits.
+    - method: agent
+      models: [Claude Opus 5.6]
+      framework: Claude Code
+      tool_setup: Lean 4.35.0, Mathlib, Lake Comparator, leanchecker and the Palomar preflight workflow.
+      prompting_notes: >-
+        Wentao Li requested a package for the Palomar Registry. The agent wrote Challenge.lean, the
+        modules Statement and Bridge that connect it to the existing library, and this metadata.
+  notes: >-
+    The manuscript credits Wentao Li and ChatGPT (OpenAI). AI agents wrote the proofs and the
+    Lean code at the request of Wentao Li.
+
 fidelity:
-  divergences: The curvature proof uses a finite extension of the Hermite matrices before compression
-    and derives smoothness by spherical harmonics.
+  divergences: >-
+    Challenge.lean defines smoothness by the two stereographic charts and the Gauss
+    curvature by the Christoffel symbols of the metric in these charts. The library uses
+    iterated partial derivatives for smoothness, and Lean proves that the notions agree. The
+    spherical harmonics are defined by the Legendre recurrence and powers of x + iy. The
+    matrices act on Hermite polynomials with room for all products and are then compressed,
+    as in the paper. The largest eigenvalue is the supremum of the real spectrum.
+    Compactness is proved with spherical harmonics.
+
 review:
   status: self-assessed
-  notes: The comparison fixes the theorem statements and numerical definitions listed in comparator.json.
-    All modules are audited for axioms and replayed through Solution. Challenge and Solution are
-    audited separately. They share the supporting definitions.
+  notes: >-
+    Wentao Li read the main theorem statements against the paper. The proofs were checked only by
+    Lean. The restatement in Challenge.lean was written by an AI agent, and Lean proves that it
+    follows from the library theorems. The axiom audit visits every declaration of the proof
+    modules, including private ones, and all of their dependencies. No independent mathematician
+    has reviewed the manuscript or the formalization.
+
 alignment:
+  namespace: NirenbergProblem
   statements:
-  - source: Problem 259, Lemma 2.1
-    lean: ProofAtlas.Nirenberg.Harmonic.apriori
-    module: ProofAtlas.Nirenberg.Parseval
-    status: proved
-  - source: Problem 259, lower bound in Theorem 1.1
-    lean: ProofAtlas.Nirenberg.Spectral.Series.beta_le_liminf
-    module: ProofAtlas.Nirenberg.SpectralLower
-    status: proved
-  - source: Problem 259, geometric statement of Theorem 1.1
-    lean: ProofAtlas.Nirenberg.nirenberg
-    module: ProofAtlas.Nirenberg.Original
-    status: proved
-  - source: Problem 259, optimal reciprocal dilation and attainment
-    lean: ProofAtlas.Nirenberg.optimal_floor
-    module: ProofAtlas.Nirenberg.Original
-    status: proved
-  - source: Problem 259, spectral characterization and convergence
-    lean: ProofAtlas.Nirenberg.Spectral.Series.spectral_characterization
-    module: ProofAtlas.Nirenberg.Main
-    status: proved
-  - source: Problem 259, Theorem 1.2
-    lean: ProofAtlas.Nirenberg.Interpolation.interpolation_cost
-    module: ProofAtlas.Nirenberg.Exact
-    status: proved
-  - source: Problem 259, Theorem 5.1
-    lean: ProofAtlas.Nirenberg.finite_obstructions
-    module: ProofAtlas.Nirenberg.Obstructions
-    status: proved
-  - source: Problem 259, Corollary 6.2
-    lean: ProofAtlas.Nirenberg.Interpolation.sharp_topology
-    module: ProofAtlas.Nirenberg.SharpTopology
-    status: proved
-  - source: Problem 259, fixed algebraic triple coefficients
-    lean: ProofAtlas.Nirenberg.Harmonic.Exact.gaunt_eq
-    module: ProofAtlas.Nirenberg.RationalModes
-    status: proved
-  - source: Problem 259, finite principal minor tests
-    lean: ProofAtlas.Nirenberg.prescribable_iff_minors
-    module: ProofAtlas.Nirenberg.Arithmetic
-    status: proved
-  - source: Problem 259, affine height example
-    lean: ProofAtlas.Nirenberg.Height.affine_height_score
-    module: ProofAtlas.Nirenberg.KazdanWarner
-    status: proved
-  - source: Problem 259, rotational invariance of the finite spectrum
-    lean: ProofAtlas.Nirenberg.Harmonic.Spatial.eigenvalues_rotate
-    module: ProofAtlas.Nirenberg.SpatialInvariance
-    status: proved
-  - source: Problem 259, optimal maximum dilation
-    lean: ProofAtlas.Nirenberg.least_dilation
-    module: ProofAtlas.Nirenberg.Dilation
-    status: proved
-  - source: Problem 259, geometric invariance
-    lean: ProofAtlas.Nirenberg.Harmonic.Spatial.beta_rotate
-    module: ProofAtlas.Nirenberg.Equivariance
-    status: proved
-  - source: Problem 259, section 7 negative target
-    lean: ProofAtlas.Nirenberg.HeightCheck.example_match
-    module: ProofAtlas.Nirenberg.HeightCheck
-    status: proved
-  - source: Problem 259, vanishing of the first score
-    lean: ProofAtlas.Nirenberg.Spectral.Series.score_one_zero
-    module: ProofAtlas.Nirenberg.FirstLevel
-    status: proved
-  - source: Problem 259, level-64 score
-    lean: ProofAtlas.Nirenberg.Spectral.Round.round_score
-    module: ProofAtlas.Nirenberg.RoundCheck
-    status: proved
-  - source: Problem 259, first matrix in section 7
-    lean: ProofAtlas.Nirenberg.Spectral.First.matrix_exact
-    module: ProofAtlas.Nirenberg.FirstMatrix
-    status: proved
+    - source: "Section 1, harmonics"
+      lean: NirenbergProblem.harmonics_orthonormal
+      module: Solution
+      status: proved
+      note: Confirms the normalization of the definitions.
+    - source: "Section 1, harmonics"
+      lean: NirenbergProblem.harmonics_eigenfunction
+      module: Solution
+      status: proved
+    - source: "Section 1, equation (1.6)"
+      lean: NirenbergProblem.testMatrix_symmetric
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, criterion"
+      lean: NirenbergProblem.nirenberg_criterion
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, least dilation"
+      lean: NirenbergProblem.least_dilation
+      module: Solution
+      status: proved
+    - source: "Theorem 5.1"
+      lean: NirenbergProblem.finite_obstructions
+      module: Solution
+      status: proved
+    - source: "Theorem 1.2"
+      lean: NirenbergProblem.interpolation_cost
+      module: Solution
+      status: proved

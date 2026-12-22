@@ -33,7 +33,7 @@ lake build
 ./verification/verify.sh
 ```
 
-The [verification guide](docs/verification.md) explains the 131 proof modules, 36 comparison targets and kernel replay. The [statement map](formalization.yaml) records which declarations correspond to the paper.
+[Challenge.lean](Challenge.lean) states the seven compared theorems using only Mathlib. The [verification guide](docs/verification.md) covers the 133 proof modules, the comparison with these statements and the kernel replay. The [statement map](formalization.yaml) records which declarations correspond to the paper.
 
 ## Reproduce the paper
 
@@ -47,4 +47,8 @@ python3 -m pip install -r requirements.txt
 bash build.sh
 ```
 
-The [original manuscript](https://github.com/VictorLiwentao/proofatlas-research-notes/tree/80a4dcf191c5ddde409642495ace6a82e4e6af53/problems/259) was developed by ChatGPT at Wentao Li’s request. The [Lean development](https://github.com/VictorLiwentao/proofatlas-research-notes/tree/4d6b603af1311d59b90d7179bacdc96087a5352c/lean/ProofAtlas/Nirenberg) used OpenAI Codex. Please cite the paper and include the commit when referring to the formalization.
+The [original manuscript](https://github.com/VictorLiwentao/proofatlas-research-notes/tree/80a4dcf191c5ddde409642495ace6a82e4e6af53/problems/259) was developed by ChatGPT at Wentao Li’s request. The [Lean development](https://github.com/VictorLiwentao/proofatlas-research-notes/tree/4d6b603af1311d59b90d7179bacdc96087a5352c/lean/ProofAtlas/Nirenberg) used OpenAI Codex. The statements in `Challenge.lean` and the modules that connect them to the library were written with Claude Code. Please cite the paper and include the commit when referring to the formalization.
+
+## License
+
+The code and the paper are available under the [Apache License 2.0](LICENSE).

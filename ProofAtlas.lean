@@ -1,131 +1,135 @@
-import ProofAtlas.Nirenberg.Addition
-import ProofAtlas.Nirenberg.Amplitude
-import ProofAtlas.Nirenberg.Approximation
-import ProofAtlas.Nirenberg.Area
-import ProofAtlas.Nirenberg.Arithmetic
-import ProofAtlas.Nirenberg.Azimuth
-import ProofAtlas.Nirenberg.BandEstimates
-import ProofAtlas.Nirenberg.BasisInvariance
-import ProofAtlas.Nirenberg.Bessel
-import ProofAtlas.Nirenberg.Bootstrap
-import ProofAtlas.Nirenberg.Calculus
-import ProofAtlas.Nirenberg.Chebyshev
-import ProofAtlas.Nirenberg.Closure
-import ProofAtlas.Nirenberg.Coercivity
-import ProofAtlas.Nirenberg.Compactness
-import ProofAtlas.Nirenberg.ConformalField
-import ProofAtlas.Nirenberg.ContDiff
-import ProofAtlas.Nirenberg.Continuous
-import ProofAtlas.Nirenberg.ContinuousLimit
-import ProofAtlas.Nirenberg.Coordinates
-import ProofAtlas.Nirenberg.Correction
-import ProofAtlas.Nirenberg.Correspondence
-import ProofAtlas.Nirenberg.CurvatureSeries
-import ProofAtlas.Nirenberg.Cutoff
-import ProofAtlas.Nirenberg.Decay
-import ProofAtlas.Nirenberg.Density
-import ProofAtlas.Nirenberg.Derivatives
-import ProofAtlas.Nirenberg.Determinants
-import ProofAtlas.Nirenberg.Dilation
-import ProofAtlas.Nirenberg.Dimension
-import ProofAtlas.Nirenberg.DoubleEstimate
-import ProofAtlas.Nirenberg.Duality
-import ProofAtlas.Nirenberg.Eigenfunctions
-import ProofAtlas.Nirenberg.Equivariance
-import ProofAtlas.Nirenberg.Exact
-import ProofAtlas.Nirenberg.Exponential
-import ProofAtlas.Nirenberg.Extrema
-import ProofAtlas.Nirenberg.FirstAverage
-import ProofAtlas.Nirenberg.FirstEnergy
-import ProofAtlas.Nirenberg.FirstField
-import ProofAtlas.Nirenberg.FirstGaussian
-import ProofAtlas.Nirenberg.FirstJacobi
-import ProofAtlas.Nirenberg.FirstLevel
-import ProofAtlas.Nirenberg.FirstLinear
-import ProofAtlas.Nirenberg.FirstMatrix
-import ProofAtlas.Nirenberg.FirstMeasure
-import ProofAtlas.Nirenberg.FirstPolynomial
-import ProofAtlas.Nirenberg.FirstProduct
-import ProofAtlas.Nirenberg.FirstResidual
-import ProofAtlas.Nirenberg.FirstScalar
-import ProofAtlas.Nirenberg.FirstUnivariate
-import ProofAtlas.Nirenberg.FirstVacuum
-import ProofAtlas.Nirenberg.FirstVariance
-import ProofAtlas.Nirenberg.FirstYoung
-import ProofAtlas.Nirenberg.FirstZonal
-import ProofAtlas.Nirenberg.FloorSize
-import ProofAtlas.Nirenberg.Gaunt
-import ProofAtlas.Nirenberg.GauntBound
-import ProofAtlas.Nirenberg.Geometry
-import ProofAtlas.Nirenberg.GradientBound
-import ProofAtlas.Nirenberg.Green
-import ProofAtlas.Nirenberg.HeightCheck
-import ProofAtlas.Nirenberg.Interpolation
-import ProofAtlas.Nirenberg.Inversion
-import ProofAtlas.Nirenberg.JetEstimates
-import ProofAtlas.Nirenberg.KazdanWarner
-import ProofAtlas.Nirenberg.L4
-import ProofAtlas.Nirenberg.Ladder
-import ProofAtlas.Nirenberg.LinearCost
-import ProofAtlas.Nirenberg.LogEnergy
-import ProofAtlas.Nirenberg.Low
-import ProofAtlas.Nirenberg.Lower
-import ProofAtlas.Nirenberg.LowerLimit
-import ProofAtlas.Nirenberg.Main
-import ProofAtlas.Nirenberg.Masks
-import ProofAtlas.Nirenberg.MeanLimits
-import ProofAtlas.Nirenberg.MetricSelection
-import ProofAtlas.Nirenberg.Modes
-import ProofAtlas.Nirenberg.Monomials
-import ProofAtlas.Nirenberg.Multiplication
-import ProofAtlas.Nirenberg.Negative
-import ProofAtlas.Nirenberg.Noncollapse
-import ProofAtlas.Nirenberg.Normalization
-import ProofAtlas.Nirenberg.Obstructions
-import ProofAtlas.Nirenberg.Orders
-import ProofAtlas.Nirenberg.Original
-import ProofAtlas.Nirenberg.Orthonormal
-import ProofAtlas.Nirenberg.Oscillation
-import ProofAtlas.Nirenberg.Parseval
-import ProofAtlas.Nirenberg.Polar
-import ProofAtlas.Nirenberg.Polynomial
-import ProofAtlas.Nirenberg.Products
-import ProofAtlas.Nirenberg.Profile
-import ProofAtlas.Nirenberg.ProfileChain
-import ProofAtlas.Nirenberg.ProfileLimit
-import ProofAtlas.Nirenberg.ProfileRate
-import ProofAtlas.Nirenberg.Projection
-import ProofAtlas.Nirenberg.QuadraticBall
-import ProofAtlas.Nirenberg.RationalModes
-import ProofAtlas.Nirenberg.Rebase
-import ProofAtlas.Nirenberg.Reciprocal
-import ProofAtlas.Nirenberg.Reconstruction
-import ProofAtlas.Nirenberg.Rotated
-import ProofAtlas.Nirenberg.Rotation
-import ProofAtlas.Nirenberg.RotationFrame
-import ProofAtlas.Nirenberg.RoundCheck
-import ProofAtlas.Nirenberg.Samples
-import ProofAtlas.Nirenberg.SharpTopology
-import ProofAtlas.Nirenberg.SmoothLimit
-import ProofAtlas.Nirenberg.Sobolev
-import ProofAtlas.Nirenberg.Spatial
-import ProofAtlas.Nirenberg.SpatialInvariance
-import ProofAtlas.Nirenberg.SpatialPairing
-import ProofAtlas.Nirenberg.Spectral
-import ProofAtlas.Nirenberg.SpectralLower
-import ProofAtlas.Nirenberg.Strong
-import ProofAtlas.Nirenberg.TableInvariance
-import ProofAtlas.Nirenberg.TablePairings
-import ProofAtlas.Nirenberg.Tests
-import ProofAtlas.Nirenberg.TwoWaves
-import ProofAtlas.Nirenberg.UniformSynthesis
-import ProofAtlas.Nirenberg.Upper
-import ProofAtlas.Nirenberg.WaveCalculus
-import ProofAtlas.Nirenberg.WaveChoice
-import ProofAtlas.Nirenberg.WaveCurvature
-import ProofAtlas.Nirenberg.WaveIncrement
-import ProofAtlas.Nirenberg.WaveMixed
-import ProofAtlas.Nirenberg.WaveNorm
-import ProofAtlas.Nirenberg.WaveResolvent
-import ProofAtlas.Nirenberg.WaveTransfer
-import ProofAtlas.Nirenberg.WeakEquation
+module
+
+public import ProofAtlas.Nirenberg.Addition
+public import ProofAtlas.Nirenberg.Amplitude
+public import ProofAtlas.Nirenberg.Approximation
+public import ProofAtlas.Nirenberg.Area
+public import ProofAtlas.Nirenberg.Arithmetic
+public import ProofAtlas.Nirenberg.Azimuth
+public import ProofAtlas.Nirenberg.BandEstimates
+public import ProofAtlas.Nirenberg.BasisInvariance
+public import ProofAtlas.Nirenberg.Bessel
+public import ProofAtlas.Nirenberg.Bootstrap
+public import ProofAtlas.Nirenberg.Bridge
+public import ProofAtlas.Nirenberg.Calculus
+public import ProofAtlas.Nirenberg.Chebyshev
+public import ProofAtlas.Nirenberg.Closure
+public import ProofAtlas.Nirenberg.Coercivity
+public import ProofAtlas.Nirenberg.Compactness
+public import ProofAtlas.Nirenberg.ConformalField
+public import ProofAtlas.Nirenberg.ContDiff
+public import ProofAtlas.Nirenberg.Continuous
+public import ProofAtlas.Nirenberg.ContinuousLimit
+public import ProofAtlas.Nirenberg.Coordinates
+public import ProofAtlas.Nirenberg.Correction
+public import ProofAtlas.Nirenberg.Correspondence
+public import ProofAtlas.Nirenberg.CurvatureSeries
+public import ProofAtlas.Nirenberg.Cutoff
+public import ProofAtlas.Nirenberg.Decay
+public import ProofAtlas.Nirenberg.Density
+public import ProofAtlas.Nirenberg.Derivatives
+public import ProofAtlas.Nirenberg.Determinants
+public import ProofAtlas.Nirenberg.Dilation
+public import ProofAtlas.Nirenberg.Dimension
+public import ProofAtlas.Nirenberg.DoubleEstimate
+public import ProofAtlas.Nirenberg.Duality
+public import ProofAtlas.Nirenberg.Eigenfunctions
+public import ProofAtlas.Nirenberg.Equivariance
+public import ProofAtlas.Nirenberg.Exact
+public import ProofAtlas.Nirenberg.Exponential
+public import ProofAtlas.Nirenberg.Extrema
+public import ProofAtlas.Nirenberg.FirstAverage
+public import ProofAtlas.Nirenberg.FirstEnergy
+public import ProofAtlas.Nirenberg.FirstField
+public import ProofAtlas.Nirenberg.FirstGaussian
+public import ProofAtlas.Nirenberg.FirstJacobi
+public import ProofAtlas.Nirenberg.FirstLevel
+public import ProofAtlas.Nirenberg.FirstLinear
+public import ProofAtlas.Nirenberg.FirstMatrix
+public import ProofAtlas.Nirenberg.FirstMeasure
+public import ProofAtlas.Nirenberg.FirstPolynomial
+public import ProofAtlas.Nirenberg.FirstProduct
+public import ProofAtlas.Nirenberg.FirstResidual
+public import ProofAtlas.Nirenberg.FirstScalar
+public import ProofAtlas.Nirenberg.FirstUnivariate
+public import ProofAtlas.Nirenberg.FirstVacuum
+public import ProofAtlas.Nirenberg.FirstVariance
+public import ProofAtlas.Nirenberg.FirstYoung
+public import ProofAtlas.Nirenberg.FirstZonal
+public import ProofAtlas.Nirenberg.FloorSize
+public import ProofAtlas.Nirenberg.Gaunt
+public import ProofAtlas.Nirenberg.GauntBound
+public import ProofAtlas.Nirenberg.Geometry
+public import ProofAtlas.Nirenberg.GradientBound
+public import ProofAtlas.Nirenberg.Green
+public import ProofAtlas.Nirenberg.HeightCheck
+public import ProofAtlas.Nirenberg.Interpolation
+public import ProofAtlas.Nirenberg.Inversion
+public import ProofAtlas.Nirenberg.JetEstimates
+public import ProofAtlas.Nirenberg.KazdanWarner
+public import ProofAtlas.Nirenberg.L4
+public import ProofAtlas.Nirenberg.Ladder
+public import ProofAtlas.Nirenberg.LinearCost
+public import ProofAtlas.Nirenberg.LogEnergy
+public import ProofAtlas.Nirenberg.Low
+public import ProofAtlas.Nirenberg.Lower
+public import ProofAtlas.Nirenberg.LowerLimit
+public import ProofAtlas.Nirenberg.Main
+public import ProofAtlas.Nirenberg.Masks
+public import ProofAtlas.Nirenberg.MeanLimits
+public import ProofAtlas.Nirenberg.MetricSelection
+public import ProofAtlas.Nirenberg.Modes
+public import ProofAtlas.Nirenberg.Monomials
+public import ProofAtlas.Nirenberg.Multiplication
+public import ProofAtlas.Nirenberg.Negative
+public import ProofAtlas.Nirenberg.Noncollapse
+public import ProofAtlas.Nirenberg.Normalization
+public import ProofAtlas.Nirenberg.Obstructions
+public import ProofAtlas.Nirenberg.Orders
+public import ProofAtlas.Nirenberg.Original
+public import ProofAtlas.Nirenberg.Orthonormal
+public import ProofAtlas.Nirenberg.Oscillation
+public import ProofAtlas.Nirenberg.Parseval
+public import ProofAtlas.Nirenberg.Polar
+public import ProofAtlas.Nirenberg.Polynomial
+public import ProofAtlas.Nirenberg.Products
+public import ProofAtlas.Nirenberg.Profile
+public import ProofAtlas.Nirenberg.ProfileChain
+public import ProofAtlas.Nirenberg.ProfileLimit
+public import ProofAtlas.Nirenberg.ProfileRate
+public import ProofAtlas.Nirenberg.Projection
+public import ProofAtlas.Nirenberg.QuadraticBall
+public import ProofAtlas.Nirenberg.RationalModes
+public import ProofAtlas.Nirenberg.Rebase
+public import ProofAtlas.Nirenberg.Reciprocal
+public import ProofAtlas.Nirenberg.Reconstruction
+public import ProofAtlas.Nirenberg.Rotated
+public import ProofAtlas.Nirenberg.Rotation
+public import ProofAtlas.Nirenberg.RotationFrame
+public import ProofAtlas.Nirenberg.RoundCheck
+public import ProofAtlas.Nirenberg.Samples
+public import ProofAtlas.Nirenberg.SharpTopology
+public import ProofAtlas.Nirenberg.SmoothLimit
+public import ProofAtlas.Nirenberg.Sobolev
+public import ProofAtlas.Nirenberg.Spatial
+public import ProofAtlas.Nirenberg.SpatialInvariance
+public import ProofAtlas.Nirenberg.SpatialPairing
+public import ProofAtlas.Nirenberg.Spectral
+public import ProofAtlas.Nirenberg.SpectralLower
+public import ProofAtlas.Nirenberg.Statement
+public import ProofAtlas.Nirenberg.Strong
+public import ProofAtlas.Nirenberg.TableInvariance
+public import ProofAtlas.Nirenberg.TablePairings
+public import ProofAtlas.Nirenberg.Tests
+public import ProofAtlas.Nirenberg.TwoWaves
+public import ProofAtlas.Nirenberg.UniformSynthesis
+public import ProofAtlas.Nirenberg.Upper
+public import ProofAtlas.Nirenberg.WaveCalculus
+public import ProofAtlas.Nirenberg.WaveChoice
+public import ProofAtlas.Nirenberg.WaveCurvature
+public import ProofAtlas.Nirenberg.WaveIncrement
+public import ProofAtlas.Nirenberg.WaveMixed
+public import ProofAtlas.Nirenberg.WaveNorm
+public import ProofAtlas.Nirenberg.WaveResolvent
+public import ProofAtlas.Nirenberg.WaveTransfer
+public import ProofAtlas.Nirenberg.WeakEquation

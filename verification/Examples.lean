@@ -1,4 +1,6 @@
-import ProofAtlas.Nirenberg.RationalModes
+module
+
+public meta import ProofAtlas.Nirenberg.RationalModes
 
 /- Exact spherical integrals for #259. The zonal polynomial of degree
 two is z²−1/3. The mixed fourth moment uses two different axes. -/

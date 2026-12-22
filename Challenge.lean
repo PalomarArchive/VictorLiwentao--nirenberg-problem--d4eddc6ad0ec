@@ -1,276 +1,267 @@
-import ProofAtlas.Nirenberg.FirstMatrix
-import ProofAtlas.Nirenberg.Dilation
-import ProofAtlas.Nirenberg.RoundCheck
-import ProofAtlas.Nirenberg.FirstLevel
-import ProofAtlas.Nirenberg.HeightCheck
-import ProofAtlas.Nirenberg.SpatialInvariance
-import ProofAtlas.Nirenberg.KazdanWarner
-import ProofAtlas.Nirenberg.Dimension
-import ProofAtlas.Nirenberg.Arithmetic
-import ProofAtlas.Nirenberg.SharpTopology
-import ProofAtlas.Nirenberg.Original
-import ProofAtlas.Nirenberg.ProfileRate
-import ProofAtlas.Nirenberg.SpectralLower
-import ProofAtlas.Nirenberg.Noncollapse
-import ProofAtlas.Nirenberg.Addition
-import ProofAtlas.Nirenberg.Parseval
-import ProofAtlas.Nirenberg.MetricSelection
-import ProofAtlas.Nirenberg.Orthonormal
-import ProofAtlas.Nirenberg.Samples
-import ProofAtlas.Nirenberg.Compactness
-import ProofAtlas.Nirenberg.Extrema
-import ProofAtlas.Nirenberg.Spectral
-import ProofAtlas.Nirenberg.Geometry
+module
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
-/-! Fixed checkpoint statements. Each has a checked proof so that the challenge
-itself also builds without introducing axioms or holes. -/
+/-!
+# A spectral criterion for prescribed Gauss curvature on the two-sphere
 
-open MeasureTheory
-namespace ProofAtlas.Checkpoints
+The Nirenberg problem asks which smooth functions `K` on the unit sphere are the Gauss curvature
+of a metric `e^(2u) g₀`, where `g₀` is the round metric and `u` is a smooth real function. The
+identification of the sphere is fixed, so no change of coordinates is allowed.
 
-open Nirenberg in
-theorem curvature {u : Sphere → ℝ} (hu : Smooth u) (c : Bool) (p : Plane) :
-    gauss (density (u ∘ chart c)) p =
-      Real.exp (-(2 * u (chart c p))) * (1 - lap (u ∘ chart c) p) :=
-  gauss_density hu c p
+The criterion uses only the coefficients of `K` in spherical harmonics. For each level `n`,
+`testMatrix K n` is a finite symmetric matrix whose entries are affine in the coefficients of
+degree at most `4n`. The score `s n` is the positive part of its largest eigenvalue after an
+explicit shift.
 
-open Nirenberg in
-theorem reciprocal (K : Sphere → ℝ) : Prescribable K ↔ ∃ v, Solves K v :=
-  prescribable_iff_solves K
+* `nirenberg_criterion`: the scores converge to a number `β`, and `K` is the curvature of such a
+  metric exactly when `β > 0`.
+* `least_dilation`: when `β > 0`, the least possible maximum of the length factor `e^u` over all
+  metrics with curvature `K` is `1/β`, and it is attained.
+* `finite_obstructions`: given a bound for the `L²` norm of `K`, the inequality `b ≤ β` is
+  equivalent to an explicit countable list of inequalities for the scores.
+* `interpolation_cost`: the harmonic coefficients of `K` through any degree `L` agree with those
+  of the curvature of a metric with `e^u ≤ 1/b`. The least `L²` norm of such a curvature tends to
+  the `L²` norm of `K` if `b ≤ β`, and grows linearly in `L` if `β < b`.
+* `harmonics_orthonormal`, `harmonics_eigenfunction` and `testMatrix_symmetric` confirm that the
+  definitions below have the properties used in this description.
 
-open Nirenberg.Spectral Nirenberg.Spectral.Data Matrix in
-theorem rayleigh {I J L : Type*} [Fintype I] [Fintype J] [Fintype L] [DecidableEq J]
-    (d : Data I J L) (n : ℕ) [DecidableEq I] :
-    IsGreatest {r | ∃ x : Low I n → ℝ, x ≠ 0 ∧
-      r = (∑ k, d.score n (node n k) * mass (transform I n) Subtype.val x k) / (x ⬝ᵥ x)}
-      (d.rho n) :=
-  d.rho_rayleigh n
+No sign, symmetry or nondegeneracy is assumed for `K`. The criterion is a limit. It gives no
+finite test that decides every smooth `K`, and the matrices are too large for practical use.
+-/
 
-open scoped ENNReal NNReal
-
-open Filter Topology
-
-open Nirenberg Nirenberg.Samples in
-theorem sampleCriterion (K : Sphere → ℝ) :
-    Prescribable K ↔ ∃ (k : ℕ) (M : Bounds), ∀ T, Feasible K (1 / (k + (1:ℝ))) M T :=
-  prescribable_iff_feasible K
-
-open Nirenberg.Harmonic in
-theorem compactness {C : ℝ} {u : ℕ → Coeff} (hu : ∀ n, H1Bound (u n) C) :
-    ∃ f : Coeff, ∃ φ : ℕ → ℕ, StrictMono φ ∧ H1Bound f C ∧
-      Tendsto (u ∘ φ) atTop (𝓝 f) ∧
-      Tendsto (fun n => ∑' i, (u (φ n) i - f i) ^ 2) atTop (𝓝 0) :=
-  rellich hu
-
-open Nirenberg Nirenberg.Harmonic in
-theorem eigenmodes (i : Mode) (c : Bool) (p : Plane) :
-    L (Y i) c p = -eigen i * Y i (chart c p) :=
-  lap_Y i c p
-
-open Nirenberg.Harmonic Nirenberg.Surface in
-theorem orthonormal (i j : Mode) :
-    pairing (Yhat i) (Yhat j) = if i = j then 1 else 0 :=
-  pairing_Yhat i j
-
-open Nirenberg Nirenberg.Surface Nirenberg.Harmonic Nirenberg.Spectral.Series in
-theorem selectMetrics {K : Sphere → ℝ} (hK : Smooth K) {b : ℝ} (hb : 0 ≤ b)
-    (h : ∃ᶠ n in atTop, b < spectralScore K n) :
-    ∃ (φ : ℕ → ℕ) (v F : ℕ → Sphere → ℝ), StrictMono φ ∧
-      (∀ j, F j ∈ space (4*φ j) ∧ Solves (F j) (v j) ∧
-        b < spectralScore K (φ j) ∧ spectralScore K (φ j) ≤ minimum (v j)) ∧
-      Tendsto (fun j => dualSq (coefficient (F j) - coefficient K)) atTop (𝓝 0) :=
-  select_metrics hK hb h
-
-open Nirenberg Nirenberg.Surface Nirenberg.Harmonic in
-theorem curvatureControl {u K : Sphere → ℝ} {b : ℝ} (hK : Smooth K)
-    (h : Realizes K u) (hb : 0 ≤ b) (hf : ∀ s, b ≤ Nirenberg.reciprocal u s) :
-    b ^ 4 ≤ 3 * dualSq (coefficient K) ∧
-    b ^ 8 * energy (areaRatio u) ≤ 9 * dualSq (coefficient K) :=
-  apriori hK h hb hf
-
-open Nirenberg Nirenberg.Harmonic in
-theorem addition (n : ℕ) (s : Sphere) :
-    ∑ j : Fin (2*n+1), (Yhat ⟨n,j⟩ s)^2 = 2 * (n:ℝ) + 1 :=
-  addition_diagonal n s
-
-open scoped Pointwise
-
-open Nirenberg Nirenberg.Harmonic in
-theorem logCompactness {K : Sphere → ℝ} {F u : ℕ → Sphere → ℝ} {b : ℝ}
-    (h : Family K F u b) :
-    ∃ f : Coeff, ∃ φ : ℕ → ℕ, ∃ E : ℝ, StrictMono φ ∧ H1Bound f E ∧
-      (∀ n, H1Bound (coefficient (u n)) E) ∧
-      Tendsto (fun n => coefficient (u (φ n))) atTop (𝓝 f) ∧
-      Tendsto (fun n => ∑' i, (coefficient (u (φ n)) i - f i)^2) atTop (𝓝 0) :=
-  h.log_rellich
-
-open Nirenberg Nirenberg.Harmonic in
-theorem profileLimit {w K : Sphere → ℝ} {a : ℝ} (hw : Smooth w)
-    (he : ∀ c p, R a w c p = K (chart c p)) :
-    Tendsto (Spectral.Series.R gaunt a (coefficient w)) atTop (𝓝 (coefficient K)) :=
-  profile_coeff_tendsto hw he
-
-open Nirenberg Nirenberg.Spectral.Series in
-theorem spectralLower {K : Sphere → ℝ} (hK : Smooth K) :
-    beta K ≤ liminf (spectralScore K) atTop :=
-  beta_le_liminf hK
-
+@[expose] public noncomputable section
+namespace NirenbergProblem
+open MeasureTheory Filter Topology Set
 open scoped ContDiff
 
-open Nirenberg in
-theorem smoothness (f : Sphere → ℝ) :
-    Smooth f ↔ ∀ c : Bool, ContDiff ℝ ∞ (f ∘ chart c) :=
-  smooth_iff_contDiff f
+/-! ### The sphere, metrics and Gauss curvature -/
 
-open Nirenberg Nirenberg.Harmonic Nirenberg.Spectral Nirenberg.Spectral.Series in
-theorem nirenbergProblem {K : Sphere → ℝ} (hK : ∀ c : Bool, ContDiff ℝ ∞ (K ∘ chart c)) :
-    (∃ u : Sphere → ℝ, (∀ c : Bool, ContDiff ℝ ∞ (u ∘ chart c)) ∧
-      ∀ c : Bool, ∀ p : Plane, gauss (fun q =>
-        Real.exp (2 * u (chart c q)) * 4 / (1 + q.1^2 + q.2^2)^2) p = K (chart c p)) ↔
-    ∃ b : ℝ, 0 < b ∧ Tendsto (fun n : ℕ =>
-      max 0 (largest ((table gaunt (coefficient K) n).testMatrix_hermitian n) -
-        (n : ℝ) * ∑ i ∈ modes (4*n), coefficient K i ^ 2 / (1 + eigen i))) atTop (𝓝 b) :=
-  nirenberg hK
+/-- The coordinate plane. -/
+abbrev Plane := ℝ × ℝ
 
-open Nirenberg Nirenberg.Spectral.Series in
-theorem bestMetric {K : Sphere → ℝ} (hK : ∀ c : Bool, ContDiff ℝ ∞ (K ∘ chart c)) :
-    Tendsto (spectralScore K) atTop (𝓝 (beta K)) ∧
-    (0 < beta K → IsGreatest
-      {m | ∃ u : Sphere → ℝ, Realizes K u ∧ m = sInf (Set.range fun s => Real.exp (-u s))}
-      (beta K)) :=
-  optimal_floor hK
+/-- The unit sphere in three real coordinates. -/
+abbrev Sphere := {p : ℝ × ℝ × ℝ // p.1 ^ 2 + p.2.1 ^ 2 + p.2.2 ^ 2 = 1}
 
-open Nirenberg Nirenberg.Spectral.Series in
-theorem spectralLimit {K : Sphere → ℝ} (hK : Smooth K) :
-    Tendsto (spectralScore K) atTop (𝓝 (beta K)) ∧
-    (Prescribable K ↔ 0 < beta K) ∧
-    (0 < beta K → ∃ v, Solves K v ∧ minimum v = beta K) :=
-  spectral_characterization hK
+/-- Inverse stereographic projection from the pole `(0, 0, 1)` for `c = true` and from
+`(0, 0, -1)` for `c = false`. The two charts cover the sphere. -/
+def chart (c : Bool) (p : Plane) : Sphere :=
+  ⟨(2 * p.1 / (1 + p.1 ^ 2 + p.2 ^ 2), 2 * p.2 / (1 + p.1 ^ 2 + p.2 ^ 2),
+    (if c then 1 else -1) * (1 - 2 / (1 + p.1 ^ 2 + p.2 ^ 2))), by
+    have h : 1 + p.1 ^ 2 + p.2 ^ 2 ≠ 0 := by positivity
+    cases c <;> simp only [Bool.false_eq_true, ite_true, ite_false] <;> field_simp <;> ring⟩
 
-open Nirenberg Nirenberg.Harmonic in
-theorem metricCompactness {K : Sphere → ℝ} {F w : ℕ → Sphere → ℝ} {b : ℝ}
-    (hK : Smooth K) (hw : ∀ n, Solves (F n) (w n))
-    (hb : 0 < b) (hf : ∀ n s, b ≤ w n s)
-    (ht : Tendsto (fun n => dualSq (coefficient (F n) - coefficient K)) atTop (𝓝 0)) :
-    ∃ v, Solves K v ∧ (∀ s, b ≤ v s) ∧
-      (∀ t : ℝ, 0 < t → (∀ᶠ n in atTop, ∀ s, t ≤ w n s) → ∀ s, t ≤ v s) ∧
-      ∃ φ : ℕ → ℕ, StrictMono φ ∧
-        Tendsto (fun n => h1Sq (coefficient (logFactor (w (φ n))) - coefficient (logFactor v)))
-          atTop (𝓝 0) :=
-  metric_compactness hK hw hb hf ht
+/-- A real function on the sphere is smooth if it is smooth in both charts. -/
+def IsSmooth (u : Sphere → ℝ) : Prop := ∀ c, ContDiff ℝ ∞ (u ∘ chart c)
 
-open Nirenberg Nirenberg.Harmonic Nirenberg.Spectral Nirenberg.Spectral.Series in
-theorem profileRate {n : ℕ} {a C : ℝ} {w K : Sphere → ℝ}
-    (hw : Smooth w) (he : ∀ c p, Nirenberg.R a w c p = K (chart c p))
-    (hC : 1 ≤ C) (hb : H2Bound (coefficient w) (C^2-a^2)) (hn : 64*C^2 ≤ n) :
-    a^2 - 10^21 * C^8 * Coherent.harmonic n / n ≤ score gaunt (coefficient K) n :=
-  profile_rate hw he hC hb hn
+/-- The partial derivative in the first coordinate (`a = true`) or the second (`a = false`). -/
+def partialDeriv (a : Bool) (f : Plane → ℝ) (p : Plane) : ℝ :=
+  deriv (fun t => f (if a then (p.1 + t, p.2) else (p.1, p.2 + t))) 0
 
-open Nirenberg.Harmonic in
-theorem exactIntegrals (i p q : Mode) :
-    gaunt i p q = (Exact.triple i p q:ℝ) /
-      (Real.sqrt (Exact.square i) * Real.sqrt (Exact.square p) * Real.sqrt (Exact.square q)) :=
-  Exact.gaunt_eq i p q
+/-- The Christoffel symbol `Γⁱⱼₖ` of the metric `g (dx² + dy²)`. -/
+def christoffel (g : Plane → ℝ) (i j k : Bool) (p : Plane) : ℝ :=
+  ((if i = j then partialDeriv k g p else 0) + (if i = k then partialDeriv j g p else 0) -
+    (if j = k then partialDeriv i g p else 0)) / (2 * g p)
 
-open Nirenberg.Harmonic in
-theorem algebraicConstants (i p q : Mode) : IsAlgebraic ℚ (gaunt i p q) :=
-  Exact.gaunt_algebraic i p q
+/-- The Gauss curvature of the metric `g (dx² + dy²)`: the first component of `R(∂₁, ∂₂)∂₂`
+divided by `g`, with `R` computed from the Christoffel symbols. -/
+def gaussCurvature (g : Plane → ℝ) (p : Plane) : ℝ :=
+  let Γ := christoffel g
+  (partialDeriv true (Γ true false false) p - partialDeriv false (Γ true true false) p +
+    (Γ true true true p * Γ true false false p + Γ true true false p * Γ false false false p) -
+    (Γ true false true p * Γ true true false p + Γ true false false p * Γ false true false p)) /
+    g p
 
-open Nirenberg Nirenberg.Harmonic Nirenberg.Spectral.Series in
-theorem affineMatrix (n : ℕ) (K : Sphere → ℝ) (x y : Arithmetic.Row n) :
-    (table gaunt (coefficient K) n).testMatrix n x y =
-      Arithmetic.fixed n x y + ∑ i, Arithmetic.linear n i x y * coefficient K (incl i) :=
-  Arithmetic.matrix_affine n K x y
+/-- The coefficient of the metric `e^(2u) g₀` in a chart. The round metric `g₀` has the
+coefficient `4/(1 + x² + y²)²`. -/
+def metricCoefficient (u : Sphere → ℝ) (c : Bool) (p : Plane) : ℝ :=
+  Real.exp (2 * u (chart c p)) * 4 / (1 + p.1 ^ 2 + p.2 ^ 2) ^ 2
 
-open Nirenberg Nirenberg.Surface Nirenberg.Spectral Nirenberg.Spectral.Series in
-theorem finiteObstructions {K : Sphere → ℝ} {b B : ℝ} (hK : Smooth K) (hb : 0 < b)
-    (hB : max 1 (Real.sqrt (pairing K K)) ≤ B) :
-    b ≤ beta K ↔
-      ∀ t : ℚ, 0 < t → (t:ℝ) < b → ∀ n : ℕ, 64 * testC b B t ^ 2 ≤ n →
-        (t:ℝ) - 10^21 * testC b B t ^ 8 * Coherent.harmonic n / n ≤ spectralScore K n :=
-  finite_obstructions hK hb hB
+/-- The function `u` is smooth and the metric `e^(2u) g₀` has Gauss curvature `K`. -/
+def HasCurvature (K u : Sphere → ℝ) : Prop :=
+  IsSmooth u ∧ ∀ c p, gaussCurvature (metricCoefficient u c) p = K (chart c p)
 
-open Nirenberg Nirenberg.Surface Nirenberg.Spectral in
-theorem principalMinors {K : Sphere → ℝ} {B : ℝ} (hK : Smooth K)
-    (hB : max 1 (Real.sqrt (pairing K K)) ≤ B) :
-    Prescribable K ↔
-      ∃ j : ℕ, let b := 1 / ((j:ℝ)+1)
-        ∀ t : ℚ, 0 < t → (t:ℝ) < b → ∀ n : ℕ, 64 * testC b B t ^ 2 ≤ n →
-          let r := (t:ℝ) - 10^21 * testC b B t ^ 8 * Coherent.harmonic n / n
-          0 < r → ¬ PositiveMinors (shiftedTest K n r) :=
-  prescribable_iff_minors hK hB
+/-! ### Spherical harmonics -/
 
-open Nirenberg Nirenberg.Interpolation in
-theorem allCutoffs {K : Sphere → ℝ} {b : ℝ} (hK : Smooth K) (hb : 0 < b) (L : ℕ) :
-    ∃ F v, Match K b L F v :=
-  exact_match hK hb L
+/-- The mean of a function over the sphere, computed in one chart with the area density of the
+round metric. -/
+def average (f : Sphere → ℝ) : ℝ :=
+  (∫ p, f (chart true p) * (4 / (1 + p.1 ^ 2 + p.2 ^ 2) ^ 2)) /
+    ∫ p : Plane, 4 / (1 + p.1 ^ 2 + p.2 ^ 2) ^ 2
 
-open Nirenberg Nirenberg.Interpolation in
-theorem prescribedConstant {K : Sphere → ℝ} {b c : ℝ} (hK : Smooth K) (hb : 0 < b)
-    (hbc : b < c) (hc : ∀ s, K s < c^2) :
-    ∃ B R : ℝ, 0 < B ∧ 0 < R ∧ ∀ᶠ L in atTop, ∃ F v, Match K b L F v ∧
-      roundNorm F ≤ B * L ∧ ∀ s, |v s - c| ≤ R / (L:ℝ) :=
-  prescribed_constant hK hb hbc hc
+/-- The `L²` norm with respect to the normalized area. -/
+def l2Norm (f : Sphere → ℝ) : ℝ := Real.sqrt (average fun s => f s * f s)
 
-open Nirenberg Nirenberg.Interpolation in
-theorem interpolationCost {K : Sphere → ℝ} {b : ℝ} (hK : Smooth K) (hb : 0 < b) :
-    (∀ L : ℕ, (costs K b L).Nonempty) ∧
-    (b ≤ beta K → Tendsto (cost K b) atTop (𝓝 (roundNorm K))) ∧
-    (beta K < b → ∃ A B : ℝ, 0 < A ∧ 0 < B ∧ ∀ᶠ L in atTop,
-      A * L ≤ cost K b L ∧ cost K b L ≤ B * L) :=
-  interpolation_cost hK hb
+/-- The index `⟨ℓ, a⟩` of a real spherical harmonic of degree `ℓ`. The values `a = 0, …, ℓ` stand
+for the cosine type of order `a`, and `a = ℓ+1, …, 2ℓ` for the sine type of order `a - ℓ`. -/
+abbrev Harmonic := Σ l : ℕ, Fin (2 * l + 1)
 
-open Nirenberg Nirenberg.Interpolation in
-theorem sharpTopology {b : ℝ} (hb : 0 < b) :
-    (∀ K, ∀ hK : Smooth K, negative zero_le_one hK ∈ closure (atFloor zero_le_one b) ↔
-      ∃ v, Solves K v ∧ ∀ q, b ≤ v q) ∧
-    (∀ s, ∀ hs : 1 < s, closure (atFloor (zero_le_one.trans hs.le) b) = Set.univ) :=
-  sharp_topology hb
+/-- The factor in `z` of the harmonics of order `m` and degree `m + j`: the associated Legendre
+polynomial without its power of `1 - z²`, scaled to have leading coefficient one. -/
+def legendre (m : ℕ) : ℕ → ℝ → ℝ
+  | 0, _ => 1
+  | 1, z => z
+  | j + 2, z => z * legendre m (j + 1) z -
+      (j + 1) * (2 * m + j + 1) / ((2 * m + 2 * j + 1) * (2 * m + 2 * j + 3)) * legendre m j z
 
-open Nirenberg.Spectral Nirenberg.Spectral.Data in
-theorem matrixSize (n : ℕ) :
-    Fintype.card (Low (Coherent.Mode n) n) = (n^3 + ((n+1)^2+1)).choose ((n+1)^2+1) :=
-  hermite_dimension n
+/-- The real spherical harmonic before normalization: the Legendre factor times the real or
+imaginary part of `(x + iy)^m`, where `m` is the order. -/
+def rawHarmonic (i : Harmonic) (s : Sphere) : ℝ :=
+  let w : ℂ := ⟨s.1.1, s.1.2.1⟩
+  let a := i.2.val
+  if a ≤ i.1 then legendre a (i.1 - a) s.1.2.2 * (w ^ a).re
+  else legendre (a - i.1) (i.1 - (a - i.1)) s.1.2.2 * (w ^ (a - i.1)).im
 
-open Nirenberg Nirenberg.Harmonic in
-theorem heightObstruction (a ε : ℝ) (hε : ε ≠ 0) :
-    ¬Prescribable (fun s => a + ε * z s) :=
-  Height.no_affine_height a ε hε
+/-- The spherical harmonic `Yᵢ`, normalized in `L²`. -/
+def harmonic (i : Harmonic) (s : Sphere) : ℝ :=
+  (Real.sqrt (average fun s => rawHarmonic i s * rawHarmonic i s))⁻¹ * rawHarmonic i s
 
-open Nirenberg Nirenberg.Spectral.Series in
-theorem firstScore (K : Sphere → ℝ) : spectralScore K 1 = 0 :=
-  score_one_zero K
+/-- The coefficient of `f` with respect to `Yᵢ`. -/
+def coefficient (f : Sphere → ℝ) (i : Harmonic) : ℝ := average fun s => harmonic i s * f s
 
-open Nirenberg Nirenberg.Harmonic Nirenberg.Interpolation Nirenberg.HeightCheck in
-theorem negativeMatch :
-    Match (fun _ => -1) 1 1 (Nirenberg.Interpolation.curvature v) v ∧
-      1 < minimum v ∧ ¬Prescribable (fun _ => -1) :=
-  example_match
+/-- The mean of the product of three harmonics. -/
+def triple (i p q : Harmonic) : ℝ := average fun s => harmonic i s * (harmonic p s * harmonic q s)
 
-open Nirenberg Nirenberg.Harmonic Nirenberg.Harmonic.Spatial Nirenberg.Spectral.Series in
-theorem sphereRotation (U : Orthogonal) {K : Sphere → ℝ} (hK : Continuous K) (n : ℕ) :
-    ((table gaunt (coefficient (K ∘ rotate U)) n).testMatrix_hermitian n).eigenvalues =
-      ((table gaunt (coefficient K) n).testMatrix_hermitian n).eigenvalues :=
-  eigenvalues_rotate U hK n
+/-- The eigenvalue `ℓ(ℓ+1)` of minus the Laplacian on harmonics of degree `ℓ`. -/
+def eigenvalue (i : Harmonic) : ℝ := (i.1 : ℝ) * (i.1 + 1)
 
-open Nirenberg Set in
-theorem minimumDilation {K : Sphere → ℝ} (hK : ∀ c : Bool, ContDiff ℝ ∞ (K ∘ chart c))
-    (hb : 0 < beta K) :
-    IsLeast {D : ℝ | ∃ u, Realizes K u ∧ IsGreatest (range fun s => Real.exp (u s)) D}
-      (beta K)⁻¹ :=
-  least_dilation hK hb
+/-! ### The test matrices -/
 
-open Nirenberg Nirenberg.Harmonic Nirenberg.Spectral.Series in
-theorem roundCertificate :
-    3/4 ≤ (table gaunt (coefficient (fun _ => 1)) 64).rho 64 :=
-  Spectral.Round.round_three_quarters
+/-- The indices of the harmonics of degree at most `n`. -/
+abbrev Index (n : ℕ) := Σ l : Fin (n + 1), Fin (2 * l.val + 1)
 
-open Nirenberg.Harmonic Nirenberg.Spectral Nirenberg.Spectral.First in
-theorem firstMatrix :
-    ((Series.table gaunt (coefficient (fun _ => 0)) 1).testMatrix 1).submatrix
-      firstOrder firstOrder =
-    (-1 / 154791 : ℝ) • Matrix.diagonal
-      ![51543048, 280717266, 209029776, 60413776, 60413776, 60413776] :=
-  matrix_exact
+/-- The harmonic with a given index. -/
+abbrev Index.up {n : ℕ} (i : Index n) : Harmonic := ⟨i.1.val, i.2⟩
 
-end ProofAtlas.Checkpoints
+/-- Exponents of monomials in one variable for each harmonic of degree at most `n` and one more
+variable, denoted `none`. Exponents through `n³ + 8` leave room for the products below. -/
+abbrev Exponents (n : ℕ) := Option (Index n) → Fin (n ^ 3 + 9)
+
+/-- The Jacobi matrix of the normalized Hermite polynomials: it sends the basis vector `e_k` to
+`√(k+1) e_(k+1) + √k e_(k-1)`. -/
+def jacobi (q : ℕ) : Matrix (Fin q) (Fin q) ℝ :=
+  Matrix.of fun x y =>
+    (if x.val = y.val + 1 then Real.sqrt x.val else 0) +
+    (if y.val = x.val + 1 then Real.sqrt y.val else 0)
+
+variable {n : ℕ}
+
+/-- The Jacobi matrix acting in the variable `j`. -/
+def variableMatrix (j : Option (Index n)) : Matrix (Exponents n) (Exponents n) ℝ :=
+  Matrix.of fun x y =>
+    ∏ k, (if j = k then jacobi (n ^ 3 + 9) else 1 : Matrix _ _ ℝ) (x k) (y k)
+
+/-- The matrix `A = X_none / n`. -/
+def scalarMatrix (n : ℕ) : Matrix (Exponents n) (Exponents n) ℝ :=
+  (n : ℝ)⁻¹ • variableMatrix none
+
+/-- The matrix `Cᵢ = Xᵢ / (n (1 + λᵢ))` for a harmonic of degree at most `n`. -/
+def modeMatrix (i : Index n) : Matrix (Exponents n) (Exponents n) ℝ :=
+  ((n : ℝ) * (1 + eigenvalue i.up))⁻¹ • variableMatrix (some i)
+
+/-- The coefficients `Uᵢ` of `A² + (∑ₚ Cₚ Yₚ)²` in the harmonics of degree at most `2n`. -/
+def squareMatrix (i : Index (2 * n)) : Matrix (Exponents n) (Exponents n) ℝ :=
+  (if i = ⟨0, 0⟩ then scalarMatrix n ^ 2 else 0) +
+    ∑ p : Index n, ∑ q : Index n, triple i.up p.up q.up • (modeMatrix p * modeMatrix q)
+
+/-- The coefficients `Tᵢ` of `v² + v Δv - |∇v|²` for `v = ∑ₚ Uₚ Yₚ`. This is the curvature
+expression of the metric `v⁻² g₀`. -/
+def curvatureMatrix (i : Index (4 * n)) : Matrix (Exponents n) (Exponents n) ℝ :=
+  ∑ p : Index (2 * n), ∑ q : Index (2 * n),
+    ((1 + eigenvalue i.up / 2 - eigenvalue p.up - eigenvalue q.up) * triple i.up p.up q.up) •
+      (squareMatrix p * squareMatrix q)
+
+/-- The matrix `A² + n ∑ᵢ (2 Kᵢ Tᵢ - Tᵢ²)/(1 + λᵢ)`, restricted after all multiplications to
+the monomials of total degree at most `n³`. -/
+def testMatrix (K : Sphere → ℝ) (n : ℕ) :
+    Matrix {x : Exponents n // ∑ j, (x j).val ≤ n ^ 3}
+      {x : Exponents n // ∑ j, (x j).val ≤ n ^ 3} ℝ :=
+  (scalarMatrix n ^ 2 + (n : ℝ) • ∑ i : Index (4 * n), (1 + eigenvalue i.up)⁻¹ •
+    ((2 * coefficient K i.up) • curvatureMatrix i - curvatureMatrix i ^ 2)).submatrix
+      Subtype.val Subtype.val
+
+/-- The score `s n`: the positive part of the largest eigenvalue of the test matrix minus
+`n ∑ᵢ Kᵢ²/(1 + λᵢ)`. The matrix is symmetric, so its spectrum is a finite set of reals. -/
+def score (K : Sphere → ℝ) (n : ℕ) : ℝ :=
+  max 0 (sSup (spectrum ℝ (testMatrix K n)) -
+    n * ∑ i : Index (4 * n), coefficient K i.up ^ 2 / (1 + eigenvalue i.up))
+
+/-! ### Quantities in the quantitative results -/
+
+/-- The constant `C(b, B, t)` in `finite_obstructions`. Here `B` bounds the `L²` norm of the
+curvature and `t < b`. -/
+def testConstant (b B t : ℝ) : ℝ :=
+  200 * (1 + B + b + B * 4 ^ ⌈2 * (B / b ^ 2)⌉₊ + B / b ^ 2 + (b - t)⁻¹) ^ 6
+
+/-- The error term `10²¹ C⁸ (1 + ∑_{j<n} 1/(j+1)) / n` of the test at level `n`. -/
+def testError (C : ℝ) (n : ℕ) : ℝ :=
+  10 ^ 21 * C ^ 8 * (1 + ∑ j ∈ Finset.range n, ((j : ℝ) + 1)⁻¹) / n
+
+/-- The `L²` norms of the curvatures `F` of metrics `e^(2u) g₀` with `e^(-u) ≥ b` whose harmonic
+coefficients of degree at most `L` agree with those of `K`. -/
+def matchingNorms (K : Sphere → ℝ) (b : ℝ) (L : ℕ) : Set ℝ :=
+  {r | ∃ F u, HasCurvature F u ∧ (∀ s, b ≤ Real.exp (-u s)) ∧
+    (∀ i : Harmonic, i.1 ≤ L → coefficient F i = coefficient K i) ∧ l2Norm F = r}
+
+/-! ### The definitions have the stated properties -/
+
+/-- The harmonics are orthonormal for the normalized area. -/
+theorem harmonics_orthonormal (i j : Harmonic) :
+    (average fun s => harmonic i s * harmonic j s) = if i = j then 1 else 0 :=
+  sorry
+
+/-- Each harmonic of degree `ℓ` is an eigenfunction of the round Laplacian with eigenvalue
+`-ℓ(ℓ+1)`. In a chart the round Laplacian is `((1 + x² + y²)²/4) (∂ₓ² + ∂ᵧ²)`. -/
+theorem harmonics_eigenfunction (i : Harmonic) (c : Bool) (p : Plane) :
+    (1 + p.1 ^ 2 + p.2 ^ 2) ^ 2 / 4 *
+      (partialDeriv true (partialDeriv true (harmonic i ∘ chart c)) p +
+        partialDeriv false (partialDeriv false (harmonic i ∘ chart c)) p) =
+      -eigenvalue i * harmonic i (chart c p) :=
+  sorry
+
+/-- The test matrices are symmetric. -/
+theorem testMatrix_symmetric (K : Sphere → ℝ) (n : ℕ) : (testMatrix K n).IsSymm :=
+  sorry
+
+/-! ### The results -/
+
+/-- **The spectral criterion.** For every smooth `K` the scores converge to a number `β`. A smooth
+real function `u` for which `e^(2u) g₀` has Gauss curvature `K` exists if and only if `β > 0`. -/
+theorem nirenberg_criterion {K : Sphere → ℝ} (hK : IsSmooth K) :
+    ∃ β : ℝ, Tendsto (score K) atTop (𝓝 β) ∧ ((∃ u, HasCurvature K u) ↔ 0 < β) :=
+  sorry
+
+/-- **The least dilation.** Suppose the limit `β` of the scores is positive. Among all metrics
+`e^(2u) g₀` with curvature `K`, the least possible value of `max e^u` is `1/β`, and some metric
+attains it. -/
+theorem least_dilation {K : Sphere → ℝ} (hK : IsSmooth K) {β : ℝ}
+    (hβ : Tendsto (score K) atTop (𝓝 β)) (hpos : 0 < β) :
+    IsLeast {D : ℝ | ∃ u, HasCurvature K u ∧ IsGreatest (range fun s => Real.exp (u s)) D} β⁻¹ :=
+  sorry
+
+/-- **Finite obstructions.** Let `b > 0` and let `B` be at least `1` and at least the `L²` norm of
+`K`. Then `b ≤ β` holds exactly when every test with a rational `0 < t < b` and a level
+`n ≥ 64 C(b, B, t)²` is passed. So if `β < b`, one failed test at a finite level proves it. -/
+theorem finite_obstructions {K : Sphere → ℝ} (hK : IsSmooth K) {β : ℝ}
+    (hβ : Tendsto (score K) atTop (𝓝 β)) {b B : ℝ} (hb : 0 < b) (hB : max 1 (l2Norm K) ≤ B) :
+    b ≤ β ↔ ∀ t : ℚ, 0 < t → (t : ℝ) < b → ∀ n : ℕ, 64 * testConstant b B t ^ 2 ≤ n →
+      (t : ℝ) - testError (testConstant b B t) n ≤ score K n :=
+  sorry
+
+/-- **The cost of interpolation.** Let `b > 0`. For every `L`, the coefficients of `K` through
+degree `L` are those of the curvature of some metric with `e^(-u) ≥ b`. As `L` grows, the least
+`L²` norm of such a curvature tends to the `L²` norm of `K` if `b ≤ β`, and lies between two
+positive multiples of `L` for all large `L` if `β < b`. -/
+theorem interpolation_cost {K : Sphere → ℝ} (hK : IsSmooth K) {β : ℝ}
+    (hβ : Tendsto (score K) atTop (𝓝 β)) {b : ℝ} (hb : 0 < b) :
+    (∀ L, (matchingNorms K b L).Nonempty) ∧
+    (b ≤ β → Tendsto (fun L => sInf (matchingNorms K b L)) atTop (𝓝 (l2Norm K))) ∧
+    (β < b → ∃ A D : ℝ, 0 < A ∧ 0 < D ∧ ∀ᶠ L : ℕ in atTop,
+      A * L ≤ sInf (matchingNorms K b L) ∧ sInf (matchingNorms K b L) ≤ D * L) :=
+  sorry
+
+end NirenbergProblem
